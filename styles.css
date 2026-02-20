@@ -1,0 +1,224 @@
+/* ─── GitHub TODO Plugin Styles ──────────────────────────────── */
+
+.gh-todo-view {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── 헤더 ─────────────────────────────────────────────────── */
+.gh-todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.gh-todo-header .gh-todo-title {
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.gh-todo-header-btns {
+  display: flex;
+  gap: 4px;
+}
+
+/* ─── 필터바 ────────────────────────────────────────────────── */
+.gh-todo-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.gh-todo-select {
+  font-size: 0.8em;
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+.gh-todo-overdue-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8em;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.gh-todo-overdue-label input {
+  cursor: pointer;
+}
+
+/* ─── 목록 ─────────────────────────────────────────────────── */
+.gh-todo-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px;
+}
+
+.gh-todo-loading,
+.gh-todo-empty,
+.gh-todo-error {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.gh-todo-error {
+  color: var(--text-error);
+}
+
+/* ─── TODO 카드 ─────────────────────────────────────────────── */
+.gh-todo-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 2px 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  transition: background 0.15s;
+}
+
+.gh-todo-card:hover {
+  background: var(--background-modifier-hover);
+}
+
+.gh-todo-card--done {
+  opacity: 0.55;
+}
+
+.gh-todo-card .gh-todo-badge--status {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  cursor: pointer;
+  font-size: 1.1em;
+  user-select: none;
+  transition: transform 0.1s;
+}
+
+.gh-todo-card .gh-todo-badge--status:hover {
+  transform: scale(1.3);
+}
+
+.gh-todo-card .gh-todo-title {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.9em;
+  color: var(--text-normal);
+  word-break: break-word;
+}
+
+.gh-todo-card .gh-todo-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  gap: 2px;
+  align-self: start;
+}
+
+.gh-todo-card .gh-todo-meta {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* ─── 뱃지 ─────────────────────────────────────────────────── */
+.gh-todo-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75em;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.gh-todo-badge--todo { color: var(--color-blue); }
+.gh-todo-badge--in-progress { color: var(--color-yellow); }
+.gh-todo-badge--done { color: var(--color-green); }
+
+.gh-todo-badge--high { background: rgba(255, 80, 80, 0.12); color: #e05050; }
+.gh-todo-badge--medium { background: rgba(255, 200, 50, 0.15); color: #c9930a; }
+.gh-todo-badge--low { background: rgba(80, 120, 255, 0.12); color: #4a7cf7; }
+
+.gh-todo-due {
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+.gh-todo-due--overdue {
+  color: var(--text-error);
+  font-weight: 600;
+}
+
+.gh-todo-archive-badge {
+  font-size: 0.7em;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ─── 버튼 ─────────────────────────────────────────────────── */
+.gh-todo-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  transition: background 0.1s, color 0.1s;
+}
+
+.gh-todo-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.gh-todo-btn--icon {
+  font-size: 0.9em;
+  padding: 2px 4px;
+}
+
+.gh-todo-btn--danger:hover {
+  color: var(--text-error);
+}
+
+/* ─── 편집 모달 ─────────────────────────────────────────────── */
+.gh-todo-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.gh-todo-modal-buttons button {
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}

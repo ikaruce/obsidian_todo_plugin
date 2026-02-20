@@ -1,0 +1,11 @@
+{
+  "id": "github-todo",
+  "name": "GitHub TODO",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Manage GitHub Projects v2 as your TODO backend from Obsidian",
+  "author": "",
+  "authorUrl": "",
+  "fundingUrl": "",
+  "isDesktopOnly": false
+}
